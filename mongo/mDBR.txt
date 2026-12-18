@@ -1,0 +1,219 @@
+=== Query 1: Indexing (createIndex) ===
+country_1
+
+=== Query 1: Results (country = South Korea) ===
+[
+  {
+    name: 'Memento Mori',
+    genre: 'Drama, Horror',
+    country: 'South Korea',
+    type: 'Movie',
+    imdb_rating: '6.3/10'
+  },
+  {
+    name: 'Yourself and Yours',
+    genre: 'Drama, Comedy',
+    country: 'South Korea',
+    type: 'Movie',
+    imdb_rating: '6.8/10'
+  },
+  {
+    name: 'Red Eye',
+    genre: 'Horror',
+    country: 'South Korea',
+    type: 'Movie',
+    imdb_rating: '4.7/10'
+  },
+  {
+    name: 'Two Weddings and a Funeral',
+    genre: 'Comedy, LGBTQ',
+    country: 'South Korea',
+    type: 'Movie',
+    imdb_rating: '6.2/10'
+  },
+  {
+    name: 'The Kick',
+    genre: 'Comedy, Action & Adventure',
+    country: 'South Korea',
+    type: 'Movie',
+    imdb_rating: '5.5/10'
+  },
+  {
+    name: 'The Line',
+    genre: 'Drama, Thriller',
+    country: 'South Korea',
+    type: 'Movie',
+    imdb_rating: ''
+  },
+  {
+    name: 'Sunny',
+    genre: 'Romance, Drama',
+    country: 'South Korea',
+    type: 'Movie',
+    imdb_rating: '6.5/10'
+  },
+  {
+    name: 'Set Play',
+    genre: 'Drama',
+    country: 'South Korea',
+    type: 'Movie',
+    imdb_rating: ''
+  },
+  {
+    name: 'Twenty',
+    genre: 'Drama, Comedy',
+    country: 'South Korea',
+    type: 'Movie',
+    imdb_rating: '6.8/10'
+  },
+  {
+    name: 'Double Dragon in Last Duel',
+    genre: 'Drama, Action & Adventure',
+    country: 'South Korea',
+    type: 'Movie',
+    imdb_rating: '5.5/10'
+  }
+]
+
+=== Query 1: Explain (IXSCAN verification) ===
+{
+  isCached: false,
+  stage: 'FETCH',
+  nss: 'moviesDB.moviesColl',
+  inputStage: {
+    stage: 'IXSCAN',
+    nss: 'moviesDB.moviesColl',
+    keyPattern: {
+      country: 1
+    },
+    indexName: 'country_1',
+    isMultiKey: false,
+    multiKeyPaths: {
+      country: []
+    },
+    isUnique: false,
+    isSparse: false,
+    isPartial: false,
+    indexVersion: 2,
+    direction: 'forward',
+    indexBounds: {
+      country: [
+        '["South Korea", "South Korea"]'
+      ]
+    }
+  }
+}
+
+=== Query 2: Logical Operations ($or with implicit $and) ===
+[
+  {
+    name: 'Tehran',
+    genre: 'Drama, Thriller',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '7.5/10'
+  },
+  {
+    name: 'Insecure',
+    genre: 'Drama, Comedy',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '8/10'
+  },
+  {
+    name: 'Requiem',
+    genre: 'Thriller, Horror',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '6.4/10'
+  },
+  {
+    name: 'Time of Death',
+    genre: 'Documentary, Reality',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '8.6/10'
+  },
+  {
+    name: 'Vikings',
+    genre: 'Romance, Action & Adventure',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '8.5/10'
+  },
+  {
+    name: 'Dice',
+    genre: 'Stand-up & Talk, Comedy',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '7.4/10'
+  },
+  {
+    name: 'Seduced: Inside the NXIVM Cult',
+    genre: 'Documentary, Crime',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '7.3/10'
+  },
+  {
+    name: 'Michiko & Hatchin',
+    genre: 'Action & Adventure, Comedy',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '7.5/10'
+  },
+  {
+    name: "Danganronpa 3: The End of Hope's Peak High School",
+    genre: 'Horror, Action & Adventure',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '7.1/10'
+  },
+  {
+    name: 'Acquisitions Incorporated: The Series',
+    genre: 'Action & Adventure, Comedy',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '7.6/10'
+  },
+  {
+    name: 'Long Strange Trip',
+    genre: 'Action & Adventure, Documentary',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '8.2/10'
+  },
+  {
+    name: 'Now What?!',
+    genre: 'Drama, Comedy',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '7.4/10'
+  },
+  {
+    name: 'Getting On',
+    genre: 'Drama, Comedy',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '7.7/10'
+  },
+  {
+    name: 'Warriors of Liberty City',
+    genre: 'Reality, Documentary',
+    type: 'TV Show',
+    content_rating: '18+ (TV-MA)',
+    imdb_rating: '6.6/10'
+  }
+]
+
+=== Bonus Query: Count by Type (Aggregation) ===
+[
+  {
+    _id: 'TV Show',
+    count: 169
+  },
+  {
+    _id: 'Movie',
+    count: 1232
+  }
+]

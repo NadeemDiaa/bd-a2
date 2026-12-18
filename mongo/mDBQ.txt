@@ -1,0 +1,41 @@
+// Database & Collection Setup
+// mongoimport --db moviesDB --collection moviesColl --file /data/import/mds.json --jsonArray
+use moviesDB
+
+// ============================================================
+// Query 1: Indexing (1.5 Marks)
+// Create an ascending index on "country", find all titles from
+// South Korea, and verify index usage (IXSCAN) with explain().
+// ============================================================
+db.moviesColl.createIndex({ country: 1 })
+
+db.moviesColl.find(
+  { country: "South Korea" },
+  { _id: 0, name: 1, type: 1, country: 1, genre: 1, imdb_rating: 1 }
+)
+
+db.moviesColl.find({ country: "South Korea" }).explain("executionStats").queryPlanner.winningPlan
+
+// ============================================================
+// Query 2: Logical Operations (1.5 Marks)
+// Find all TV Shows with content_rating "18+ (TV-MA)" OR "16+"
+// using $or (with implicit $and).
+// ============================================================
+db.moviesColl.find(
+  {
+    type: "TV Show",
+    $or: [
+      { content_rating: "18+ (TV-MA)" },
+      { content_rating: "16+" }
+    ]
+  },
+  { _id: 0, name: 1, type: 1, content_rating: 1, genre: 1, imdb_rating: 1 }
+)
+
+// ============================================================
+// Bonus Query: Additional Query (0.5 Mark)
+// Count total documents grouped by type (Movie vs TV Show).
+// ============================================================
+db.moviesColl.aggregate([
+  { $group: { _id: "$type", count: { $sum: 1 } } }
+])
